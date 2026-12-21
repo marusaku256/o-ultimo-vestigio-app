@@ -76,6 +76,9 @@ article{max-width:36em;margin:0 auto;padding:clamp(40px,8vh,88px) 22px 40px;font
 .chead .num{display:block;font:italic 400 clamp(20px,2.4vw,26px)/1 "Instrument Serif",serif;color:var(--silver);margin-bottom:14px}
 .chead h2{font:400 clamp(40px,7.5vw,72px)/1.02 "Instrument Serif",serif;margin:0;max-width:13em;color:#f2f4f7;text-wrap:balance}
 .chead .ep{margin:30px 0 0;max-width:30em;font:italic 400 clamp(19px,2vw,22px)/1.55 Spectral,serif;color:var(--silver);text-indent:0;text-align:center}
+.prancha{margin:clamp(28px,5vh,48px) 0;text-indent:0;text-align:center}
+.prancha img{display:block;width:100%;max-width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 22%,rgba(0,0,0,.72) 46%,rgba(0,0,0,.34) 66%,transparent 86%);mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 22%,rgba(0,0,0,.72) 46%,rgba(0,0,0,.34) 66%,transparent 86%)}
+.prancha.retrato img{max-width:min(440px,82%);margin:0 auto}
 article p{margin:0;text-indent:1.4em;hyphens:auto;text-align:justify}
 article p.first{text-indent:0}
 article p.first::first-letter{float:left;font:400 4.1em/.82 "Instrument Serif",serif;padding:.06em .1em 0 0;color:var(--silver)}
@@ -95,7 +98,7 @@ article p.end{text-align:center;text-indent:0;margin-top:2.4em;font-style:italic
 
 <section id="capa" class="cover" aria-label="Capa">
 <div class="book">
- <img src="capa.jpg" width="1024" height="1536" alt="Capa: um astronauta diante de um obelisco na Lua, com a Terra ao fundo e, debaixo d'água, uma estrutura antiga iluminada por um submarino. Título: O Último Vestígio, a última testemunha do universo.">
+ <img src="capa.jpg" width="1024" height="1536" alt="Capa: a silhueta de um homem numa praia escura, diante do mar negro; do fundo do oceano sobe uma luz prateada que atravessa as ondas.">
 </div>
 <div class="side">
  <h1>O Último Vestígio</h1>
@@ -175,7 +178,24 @@ function open(i,keep){
  cur=i;const c=book[i];
  $('capa').hidden=true;$('sumario').hidden=true;$('leitor').hidden=false;
  $('where').textContent=c.n+' · '+c.t;
- $('texto').innerHTML=`<header class="chead"><svg viewBox="0 0 12 44" aria-hidden="true"><polygon points="2,44 10,44 10,10 6,2 2,10" fill="#c3cad5"/></svg><span class="num">${esc(nome(c))}</span><h2>${esc(c.t)}</h2>${c.e?`<p class="ep">${esc(c.e)}</p>`:''}</header>`+c.p.map((p,k)=>para(p,k,c)).join('');
+ const ARTE={
+  'Prólogo':[['arte/prologo-o-rasgo.jpg','retrato',34]],
+  'Capítulo 1':[['arte/cap01-a-kestrel.jpg','',89]],
+  'Capítulo 2':[['arte/cap02-elena.jpg','retrato',47],['arte/cap02-o-rov.jpg','retrato',101]],
+  'Capítulo 3':[['arte/cap03-a-pedra.jpg','',97]],
+  'Capítulo 4':[['arte/cap04-a-visao.jpg','retrato',73]],
+  'Capítulo 5':[['arte/cap05-o-caderno.jpg','',100]],
+  'Capítulo 7':[['arte/cap07-o-hangar.jpg','retrato',13]],
+  'Capítulo 8':[['arte/cap08-a-mao.jpg','',72]],
+  'Capítulo 9':[['arte/cap09-a-rua.jpg','',46]],
+  'Capítulo 10':[['arte/cap10-o-foguete.jpg','retrato',26],['arte/cap10-a-fonte.jpg','retrato',38]],
+  'Capítulo 11':[['arte/cap11-a-lua.jpg','',16]],
+  'Capítulo 12':[['arte/cap12-o-obelisco.jpg','retrato',3]],
+  'Capítulo 13':[['arte/cap13-a-sincronizacao.jpg','retrato',1]],
+  'Epílogo':[['arte/epilogo-a-janela.jpg','',34]]};
+ const partes=c.p.map((p,k)=>para(p,k,c));
+ if(ARTE[c.n]){for(const[src,cls,pos]of[...ARTE[c.n]].sort((a,b)=>b[2]-a[2])){partes.splice(Math.min(pos+1,partes.length),0,`<figure class="prancha ${cls}"><img src="${src}" alt="" loading="lazy"></figure>`);}}
+ $('texto').innerHTML=`<header class="chead"><svg viewBox="0 0 12 44" aria-hidden="true"><polygon points="2,44 10,44 10,10 6,2 2,10" fill="#c3cad5"/></svg><span class="num">${esc(nome(c))}</span><h2>${esc(c.t)}</h2>${c.e?`<p class="ep">${esc(c.e)}</p>`:''}</header>`+partes.join('');
  const pv=book[i-1],nx=book[i+1];
  $('nav').innerHTML=(pv?`<button id="pv"><small>Anterior</small><span>${esc(pv.t)}</span></button>`:'')+(nx?`<button class="nx" id="nx"><small>Próximo · ${esc(nx.n)}</small><span>${esc(nx.t)}</span></button>`:`<button class="nx" id="fim"><small>Fim do livro</small><span>Voltar à capa</span></button>`);
  if(pv)$('pv').onclick=()=>go(i-1);
