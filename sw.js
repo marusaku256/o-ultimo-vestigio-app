@@ -1,6 +1,6 @@
 // Guarda o livro no aparelho para abrir sem internet.
 // Ao mudar qualquer arquivo do livro, suba o número da VERSAO para os leitores receberem a nova.
-const VERSAO = 'uv-8';
+const VERSAO = 'uv-9';
 const ARQUIVOS = ['./', 'index.html', 'capitulos.json', 'capa.jpg', 'manifest.webmanifest', 'icone-180.png', 'icone-192.png', 'icone-512.png',
   'arte/prologo-o-rasgo.jpg', 'arte/cap01-a-kestrel.jpg', 'arte/cap02-elena.jpg','arte/cap02-o-rov.jpg', 'arte/cap03-a-pedra.jpg', 'arte/cap04-a-visao.jpg', 'arte/cap05-o-caderno.jpg', 'arte/cap07-o-hangar.jpg', 'arte/cap08-a-mao.jpg', 'arte/cap09-a-rua.jpg', 'arte/cap10-o-foguete.jpg', 'arte/cap10-a-fonte.jpg', 'arte/cap11-a-lua.jpg', 'arte/cap12-o-obelisco.jpg', 'arte/cap13-a-sincronizacao.jpg', 'arte/epilogo-a-janela.jpg'];
 
